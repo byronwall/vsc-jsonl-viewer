@@ -4,6 +4,14 @@
   "description": "Live JSONL discovery + rich viewer for workspace logs",
   "version": "0.0.1",
   "publisher": "byronwall",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/byronwall/vsc-jsonl-viewer.git"
+  },
+  "homepage": "https://github.com/byronwall/vsc-jsonl-viewer",
+  "bugs": {
+    "url": "https://github.com/byronwall/vsc-jsonl-viewer/issues"
+  },
   "engines": {
     "vscode": "^1.95.0"
   },
@@ -11,11 +19,7 @@
     "Other"
   ],
   "activationEvents": [
-    "onStartupFinished",
-    "onView:jsonlViewer.recentLogs",
-    "onCommand:jsonlViewer.refresh",
-    "onCommand:jsonlViewer.showOutput",
-    "onCommand:jsonlViewer.openLog"
+    "onStartupFinished"
   ],
   "main": "./out/extension.js",
   "contributes": {
@@ -91,7 +95,7 @@
     "vscode:prepublish": "pnpm run compile",
     "compile": "tsc -p ./",
     "watch": "tsc -watch -p ./",
-    "package:vsix": "pnpm run compile && vsce package --allow-missing-repository --no-dependencies -o vsc-jsonl-viewer.vsix",
+    "package:vsix": "pnpm run compile && vsce package --no-dependencies -o vsc-jsonl-viewer.vsix",
     "install:vsix": "code --install-extension vsc-jsonl-viewer.vsix --force",
     "build:install": "pnpm run package:vsix && pnpm run install:vsix",
     "dev:host": "code --extensionDevelopmentPath=$PWD $PWD"
