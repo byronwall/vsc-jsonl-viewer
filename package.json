@@ -1,0 +1,105 @@
+{
+  "name": "vsc-jsonl-viewer",
+  "displayName": "JSONL Workspace Viewer",
+  "description": "Live JSONL discovery + rich viewer for workspace logs",
+  "version": "0.0.1",
+  "publisher": "byronwall",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onView:jsonlViewer.recentLogs",
+    "onCommand:jsonlViewer.refresh",
+    "onCommand:jsonlViewer.showOutput",
+    "onCommand:jsonlViewer.openLog"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "jsonlViewer.refresh",
+        "title": "JSONL Viewer: Refresh"
+      },
+      {
+        "command": "jsonlViewer.showOutput",
+        "title": "JSONL Viewer: Show Output"
+      },
+      {
+        "command": "jsonlViewer.openLog",
+        "title": "JSONL Viewer: Open Log"
+      },
+      {
+        "command": "jsonlViewer.revealBrowser",
+        "title": "JSONL Viewer: Reveal Browser"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "jsonlViewer",
+          "title": "JSONL Logs",
+          "icon": "$(json)"
+        }
+      ]
+    },
+    "views": {
+      "jsonlViewer": [
+        {
+          "id": "jsonlViewer.recentLogs",
+          "name": "Recent Logs"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "jsonlViewer.refresh",
+          "when": "view == jsonlViewer.recentLogs",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "JSONL Workspace Viewer",
+      "properties": {
+        "jsonlViewer.maxRecent": {
+          "type": "number",
+          "default": 60,
+          "minimum": 5,
+          "maximum": 500,
+          "description": "Maximum number of recent JSONL files shown in the Recent Logs tree."
+        },
+        "jsonlViewer.extensions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            ".jsonl",
+            ".ndjson"
+          ],
+          "description": "File extensions treated as JSONL logs."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "pnpm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package:vsix": "pnpm run compile && vsce package --allow-missing-repository --no-dependencies -o vsc-jsonl-viewer.vsix",
+    "install:vsix": "code --install-extension vsc-jsonl-viewer.vsix --force",
+    "build:install": "pnpm run package:vsix && pnpm run install:vsix",
+    "dev:host": "code --extensionDevelopmentPath=$PWD $PWD"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.1",
+    "@types/vscode": "^1.95.0",
+    "@vscode/vsce": "^3.7.1",
+    "typescript": "^5.7.2"
+  }
+}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="{{CSP}}" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JSONL Viewer</title>
+  <link rel="stylesheet" href="{{STYLE_URI}}" />
+</head>
+<body>
+  <header>
+    <h1>JSONL Log Viewer</h1>
+    <div class="legend" title="Log level legend">
+      <button type="button" id="filter-all-btn" class="chip filter-chip all active" data-reset="true" data-label="ALL" aria-pressed="true"><span class="chip-label">ALL</span><span class="chip-count">0</span></button>
+      <button type="button" class="chip filter-chip trace" data-level="trace" data-label="TRACE" aria-pressed="false"><span class="chip-label">TRACE</span><span class="chip-count">0</span></button>
+      <button type="button" class="chip filter-chip debug" data-level="debug" data-label="DEBUG" aria-pressed="false"><span class="chip-label">DEBUG</span><span class="chip-count">0</span></button>
+      <button type="button" class="chip filter-chip info" data-level="info" data-label="INFO" aria-pressed="false"><span class="chip-label">INFO</span><span class="chip-count">0</span></button>
+      <button type="button" class="chip filter-chip notice" data-level="notice" data-label="NOTICE" aria-pressed="false"><span class="chip-label">NOTICE</span><span class="chip-count">0</span></button>
+      <button type="button" class="chip filter-chip warn" data-level="warn" data-label="WARN" aria-pressed="false"><span class="chip-label">WARN</span><span class="chip-count">0</span></button>
+      <button type="button" class="chip filter-chip error" data-level="error" data-label="ERROR" aria-pressed="false"><span class="chip-label">ERROR</span><span class="chip-count">0</span></button>
+      <button type="button" class="chip filter-chip critical" data-level="critical" data-label="CRIT" aria-pressed="false"><span class="chip-label">CRIT</span><span class="chip-count">0</span></button>
+      <button type="button" class="chip filter-chip fatal" data-level="fatal" data-label="FATAL" aria-pressed="false"><span class="chip-label">FATAL</span><span class="chip-count">0</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section id="sidebar">
+      <div id="log-summary-header">
+        <span id="active-file">Logs</span>
+        <span id="log-count" class="badge">0 entries</span>
+      </div>
+      <div class="toolbar">
+        <input id="log-filter" type="text" placeholder="Filter by title / text..." aria-label="Filter logs" />
+      </div>
+      <ul id="log-list"></ul>
+    </section>
+
+    <section id="detail">
+      <div id="detail-header">
+        <div>
+          <div id="detail-title" class="faded">No log selected</div>
+          <div id="detail-meta" class="hint">Open a recent log file from the sidebar to begin.</div>
+        </div>
+        <div class="actions">
+          <button id="refresh-btn" type="button" class="badge">Refresh</button>
+          <button id="open-text-btn" type="button" class="badge">Open Text</button>
+          <button id="copy-row-btn" type="button" class="badge">Copy Row</button>
+          <button id="copy-raw-btn" type="button" class="badge" style="display:none">Copy Raw</button>
+          <button id="view-toggle" type="button" class="badge">Show Raw</button>
+        </div>
+      </div>
+      <div id="detail-content">
+        <div class="panel">
+          <div class="panel-header">
+            <span id="panel-title">Structured View</span>
+            <span id="panel-hint" class="hint">Nested key/value</span>
+          </div>
+          <div class="panel-body">
+            <pre id="raw-json" style="display:none">/* Waiting for a log entry... */</pre>
+            <div id="structured-view" class="hint">
+              Structured nested tables render here.
+            </div>
+            <div id="parse-errors" class="error"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{SCRIPT_URI}}"></script>
+</body>
+</html>
